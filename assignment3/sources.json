@@ -1,0 +1,114 @@
+[
+  {
+    "id": "L1",
+    "title": "Ed Donner, Lab 1 / Building blocks",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/1_lab1.ipynb",
+    "type": "course notebook",
+    "checked": "2026-12-21",
+    "fact": "AIMessage can carry zero or more tool_calls. Reattach each result as a ToolMessage with its tool_call_id."
+  },
+  {
+    "id": "L2",
+    "title": "Ed Donner, Lab 2 / LangGraph",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/2_lab2.ipynb",
+    "type": "course notebook",
+    "checked": "2026-12-21",
+    "fact": "A node returns partial state. Edges may be conditional. A checkpointer stores progress by thread."
+  },
+  {
+    "id": "L3",
+    "title": "Ed Donner, Lab 3 / create_agent",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/3_lab3.ipynb",
+    "type": "course notebook",
+    "checked": "2026-12-21",
+    "fact": "The compiled agent handles the model/tool loop. Memory needs a checkpointer and a thread ID."
+  },
+  {
+    "id": "L4",
+    "title": "Ed Donner, Lab 4 / Deep Agents",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/4_lab4.ipynb",
+    "type": "course notebook",
+    "checked": "2026-12-21",
+    "fact": "Planning, files and optional specialist tasks. Lab 4 delegates the single-slide job to a slide-maker."
+  },
+  {
+    "id": "KIT",
+    "title": "Ed Donner, slide_kit.py",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/slide_kit.py",
+    "type": "source code",
+    "checked": "2026-12-21",
+    "fact": "build_slide creates and saves a new presentation on every call."
+  },
+  {
+    "id": "FLEET",
+    "title": "Ed Donner, fleet-slide",
+    "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/sandbox/skills/fleet-slide/SKILL.md",
+    "type": "source skill",
+    "checked": "2026-12-21",
+    "fact": "The original skill is explicitly restricted to one slide."
+  },
+  {
+    "id": "TOOLS",
+    "title": "LangChain Tools",
+    "url": "https://docs.langchain.com/oss/python/langchain/tools",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "@tool exposes the function schema and documentation to the model."
+  },
+  {
+    "id": "GRAPH",
+    "title": "LangGraph Graph API",
+    "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "Compile nodes and edges. Reducers define how each field incorporates updates."
+  },
+  {
+    "id": "AGENT",
+    "title": "LangChain Agents",
+    "url": "https://docs.langchain.com/oss/python/langchain/agents",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "The loop calls tools when requested. Middleware can intercept model and tool calls."
+  },
+  {
+    "id": "DEEP",
+    "title": "Deep Agents overview",
+    "url": "https://docs.langchain.com/oss/python/deepagents/overview",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "A harness adds planning, a filesystem and optional delegation."
+  },
+  {
+    "id": "SKILLS",
+    "title": "Deep Agents Skills",
+    "url": "https://docs.langchain.com/oss/python/deepagents/skills",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "Discovery uses name and description. The agent reads the matching SKILL.md when needed."
+  },
+  {
+    "id": "FILES",
+    "title": "Deep Agents Backends",
+    "url": "https://docs.langchain.com/oss/python/deepagents/backends",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "FilesystemBackend with virtual_mode=True scopes virtual paths. Custom Python tools enforce paths separately."
+  },
+  {
+    "id": "PPTX",
+    "title": "python-pptx",
+    "url": "https://python-pptx.readthedocs.io/en/latest/",
+    "type": "official documentation",
+    "checked": "2026-12-21",
+    "fact": "Add slides to a presentation object, then save it as a PowerPoint file."
+  },
+  {
+    "id": "CLASS",
+    "title": "ד״ר פאול אברהמי, הרצאה 5, שקפים 3–4, 9–20, 30–35, 58–65, 70–76",
+    "url": "file:///הרצאה%20מספר%205.pptx#slide=4",
+    "type": "course slides (private)",
+    "checked": "2026-12-21",
+    "fact": "Synthetic catalog from slide 4. Examples adapt the scenario to a string return value. Slide 76 sets the assignment goal."
+  }
+]
