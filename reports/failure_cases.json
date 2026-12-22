@@ -1,0 +1,98 @@
+{
+  "injected_failures": [
+    {
+      "case": "Missing level 3 at constant count",
+      "rejected": "Missing content for level 3: ['code', 'mechanism', 'result'] | Missing reviewed example: add a code slide for ['chat']",
+      "remedy": "Restore the missing mechanism, code and result slides."
+    },
+    {
+      "case": "Output path outside the run folder: ../escape.pptx",
+      "rejected": "Unsafe output name",
+      "remedy": "Use a .pptx file name inside the run directory."
+    },
+    {
+      "case": "Output path outside the run folder: C:\\escape.pptx",
+      "rejected": "Unsafe output name",
+      "remedy": "Use a .pptx file name inside the run directory."
+    },
+    {
+      "case": "Output path outside the run folder: /tmp/escape.pptx",
+      "rejected": "Unsafe output name",
+      "remedy": "Use a .pptx file name inside the run directory."
+    },
+    {
+      "case": "Output path outside the run folder: dir/escape.pptx",
+      "rejected": "Unsafe output name",
+      "remedy": "Use a .pptx file name inside the run directory."
+    },
+    {
+      "case": "Output path outside the run folder: bad.pdf",
+      "rejected": "Unsafe output name",
+      "remedy": "Use a .pptx file name inside the run directory."
+    },
+    {
+      "case": "Input path traversal",
+      "rejected": "Relative path required",
+      "remedy": "Use only a local JSON spec."
+    },
+    {
+      "case": "Duplicate id",
+      "rejected": "Duplicate id: ['cover']",
+      "remedy": "Correct the spec before building."
+    },
+    {
+      "case": "Unknown source",
+      "rejected": "Unknown source on goals: ['BAD']",
+      "remedy": "Correct the spec before building."
+    },
+    {
+      "case": "Short notes",
+      "rejected": "Slide 2: Value error, Hebrew notes must contain 20–60 words, got 2",
+      "remedy": "Correct the spec before building."
+    },
+    {
+      "case": "Placeholder",
+      "rejected": "Slide 2: Value error, Unfinished or sensitive content",
+      "remedy": "Correct the spec before building."
+    },
+    {
+      "case": "Layout budget exceeded in spec",
+      "rejected": "Slide 2: Value error, Layout budget exceeded [22, 83]: row 1 column 1 has 23 characters, limit 22",
+      "remedy": "Correct the spec before building."
+    },
+    {
+      "case": "Python syntax",
+      "rejected": "Slide 5: Value error, Invalid Python syntax",
+      "remedy": "Use only the reviewed snippet catalog."
+    },
+    {
+      "case": "Out-of-bounds shape",
+      "rejected": "5: out of bounds Python",
+      "remedy": "Reject the damaged file and rebuild from the verified spec."
+    },
+    {
+      "case": "Wrong code direction",
+      "rejected": "5: LTR",
+      "remedy": "Reject the damaged file and rebuild from the verified spec."
+    },
+    {
+      "case": "Tiny font",
+      "rejected": "5: font < 12",
+      "remedy": "Reject the damaged file and rebuild from the verified spec."
+    },
+    {
+      "case": "Lost notes",
+      "rejected": "5: notes mismatch",
+      "remedy": "Reject the damaged file and rebuild from the verified spec."
+    }
+  ],
+  "rejected": 17,
+  "original_rechecked": {
+    "slides": 23,
+    "notes": 23,
+    "minimum_pt": 12.0,
+    "titles_content_code": true,
+    "bounds": true,
+    "rtl_ltr": true
+  }
+}

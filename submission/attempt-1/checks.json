@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "path": "attempt-1/deck.pptx",
+  "slide_count": 23,
+  "checks": {
+    "slides": 23,
+    "notes": 23,
+    "minimum_pt": 12.0,
+    "titles_content_code": true,
+    "bounds": true,
+    "rtl_ltr": true,
+    "pdf": {
+      "pages": 23,
+      "rendered_python": true,
+      "page_bounds": true,
+      "visual_review": "required"
+    }
+  },
+  "pptx_sha256": "6e1d04272a9520a78a5fbb1be47f14d327efa9994a40f223dcafa3dcdde28b07",
+  "pdf_sha256": "421ddb98decbca869eabbd5da09f6c7ba966871939a4c9aa5b37334b8dfd8e19"
+}
