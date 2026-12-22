@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 class DeckError(ValueError):
     """Base error; its message is safe to show to the agent."""
 

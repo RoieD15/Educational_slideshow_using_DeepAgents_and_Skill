@@ -38,3 +38,8 @@ def test_groq_uses_openai_compatible_url():
 @pytest.mark.parametrize("provider", ["groq", "openai"])
 def test_openai_compatible_providers_use_chat_openai(provider):
     assert isinstance(create_chat_model(provider, "m"), ChatOpenAI)
+
+
+def test_missing_model_name_rejected():
+    with pytest.raises(DeckError, match="Set LLM_MODEL"):
+        create_chat_model("gemini", "")

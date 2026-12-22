@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pptx.dml.color import RGBColor
 
 NAVY = "112940"

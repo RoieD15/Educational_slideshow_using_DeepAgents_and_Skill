@@ -1,4 +1,6 @@
 """Course-assistant examples shown on the slides; function bodies are projected verbatim into snippets."""
+from __future__ import annotations
+
 from pathlib import Path
 from typing import TypedDict
 

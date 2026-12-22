@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pydantic import ValidationError
 
 from deck_generator.const import BASE_DIR
