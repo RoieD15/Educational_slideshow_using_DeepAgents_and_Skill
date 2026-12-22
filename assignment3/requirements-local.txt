@@ -1,7 +1,0 @@
-python-pptx==1.0.2
-PyMuPDF==1.26.6
-Pillow==12.2.0
-pydantic==2.14.4
-python-dotenv==1.2.2
-PyYAML==6.0.3
-lxml==6.2.1
