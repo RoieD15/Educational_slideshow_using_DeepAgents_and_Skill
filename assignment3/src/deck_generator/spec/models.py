@@ -20,9 +20,35 @@ FORBIDDEN_TEXT = re.compile(
 _LEADING_SYMBOL = re.compile(r"(?<![\w/.])[/@]\w")
 _CODE_IN_INPUT = re.compile(r"=|\w\(")
 _BRACKETS = ("()", "[]", "{}")
+# wording errors seen in earlier runs, each with the reason sent back to the model
+_WORDING_ERRORS = [
+    (re.compile(r"(?=.*(?:נתיב|תיקי|קבצ|וירטואל)).*(?:מבודד|מאובטח|(?<![א-ת])ו?בטוחה?(?![א-ת]))"),
+     "virtual paths are limited, not isolated or secure; write that access is limited to the work folder"),
+    (re.compile(r"תעוד(?:ת|ות) זהות"), "a thread ID is not an identity card; write thread_id"),
+    (re.compile(r"ZZ999[^.]*(?<!לא )(?:מחזיר|זורק|מעלה|יוצר|מציג)[הות]*\s+(?:הודעת\s+)?שגיא"), "ZZ999 does not raise an error; the graph answers with a request to check the course code"),
+    (re.compile(r"[א-ת][A-Za-z]|(?<![א-ת])[בהולמכש] [A-Za-z]"), "join a Hebrew prefix to an English word with ־, as in ה־Skill"),
+    (re.compile(r"זיכרון בזיכרון"), "InMemorySaver keeps the conversation in the process memory (זיכרון התהליך)"),
+    (re.compile(r"סקמ"), "write סכמה"),
+    (re.compile(r"סקיל"), "write Skill"),
+    (re.compile(r"(?<![א-ת])[והבל]*תאור(?![א-ת])"), "write תיאור"),
+    (re.compile(r"(?<![א-ת])[והבל]*גופים(?![א-ת])"), "fonts are גופנים"),
+    (re.compile(r"(?<![א-ת])ויצוא(?![א-ת])"), "write וייצוא"),
+]
 
 LEVEL_NAMES = {1: "אבני בניין", 2: "תזמור", 3: "סוכן", 4: "מסגרת עבודה לסוכן"}
 LEVEL_APIS = {1: "ChatOpenAI", 2: "StateGraph", 3: "create_agent", 4: "create_deep_agent"}
+# what the mechanism slide of each level has to explain, as (what is missing, pattern)
+LEVEL_CONCEPTS = {
+    1: [("how an action is described to the model: @tool as a row label", r"@tool"),
+        ("what the model returns: AIMessage or tool_calls", r"AIMessage|tool_calls"),
+        ("the model only requests an action (בקשה)", r"בקש"),
+        ("the application (יישום) runs the tool", r"יישום")],
+    2: [("nodes (צומת)", r"צומת|צמתים"), ("conditional edges (קשת מותנית)", r"קשת מותנית|קשתות מותנות"),
+        ("nodes return a state update (עדכון)", r"עדכון|עדכוני|מעדכ")],
+    3: [("the ready model and tool loop (לולאה)", r"לולא"), ("memory (זיכרון) or Middleware", r"זיכרון|Middleware")],
+    4: [("planning (תכנון)", r"תכנון"), ("files (קבצים)", r"קבצים|קובץ"), ("Skills", r"Skill"),
+        ("delegation (האצלה)", r"האצל|להאציל")],
+}
 SNIPPET_LEVELS = {"direct": 1, "manual": 1, "graph": 2, "chat": 3, "guide": 4}
 LOCAL_SNIPPETS = {"direct", "graph"}
 SNIPPET_DEPENDENCIES = {
@@ -79,6 +105,8 @@ class Slide(BaseModel):
                "Empty or multiline cell")
         ensure(len(set(self.sources)) == len(self.sources), "Repeated source id")
         self._check_prose()
+        ensure(self.level != 1 or not re.search(r"מזהה ה?שיחה", self.model_dump_json()),
+               "Level 1 matches a ToolMessage to its request by tool_call_id (מזהה הקריאה), not by a conversation id")
         if self.kind == "code":
             self._check_code()
         else:
@@ -96,6 +124,8 @@ class Slide(BaseModel):
             ensure(all(text.count(pair[0]) == text.count(pair[1]) for pair in _BRACKETS), f"Unbalanced brackets in: {text}")
             ensure(not (HEBREW_LETTER.search(text) and _LEADING_SYMBOL.search(text)),
                    f"Inside Hebrew text write names without a leading / or @ in: {text}")
+            for pattern, reason in _WORDING_ERRORS:
+                ensure(not pattern.search(text), f"Wording: {reason}, in: {text}")
 
     def _check_code(self) -> None:
         allowed = [name for name, level in SNIPPET_LEVELS.items() if level == self.level]
@@ -115,9 +145,20 @@ class Slide(BaseModel):
         ensure("AI101" in self.code and "AI101" in self.input, "Input mismatch: the input text must contain AI101")
         ensure(not _CODE_IN_INPUT.search(self.input),
                "Input is the question or data passed to the code, not a line of code")
+        self._check_code_output()
         ensure(HEBREW_LETTER.search(self.content[0][0]), "The code slide takeaway must be a Hebrew sentence")
-        fact = "AI101" if self.snippet == "chat" else "Python"
-        ensure(fact in self.expected, f"Expected fact missing: the expected text must contain {fact}")
+
+    def _check_code_output(self) -> None:
+        if self.snippet in LOCAL_SNIPPETS:
+            # shown as measured, so both must match what run_local_examples really passes and gets
+            ensure(self.input == "AI101" and self.expected == "Python",
+                   f"The {self.snippet} example really runs: input must be exactly AI101 and expected exactly Python")
+        else:
+            ensure(len(self.input.split()) >= 3, f"The {self.snippet} example sends a message to a model: "
+                                                 f"input must be the full question or request, not only the code")
+        required = {"chat": ["AI101"], "guide": ["Python", "guide.md"]}.get(self.snippet, ["Python"])
+        missing = [fact for fact in required if fact not in self.expected]
+        ensure(not missing, f"Expected fact missing: the expected text must contain {missing}")
 
     def _check_layout(self) -> None:
         rows, columns = _SHAPES.get(self.kind, _DEFAULT_SHAPE)

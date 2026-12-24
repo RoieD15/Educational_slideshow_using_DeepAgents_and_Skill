@@ -1,7 +1,7 @@
 import pytest
 
 from deck_generator.core import SpecError
-from deck_generator.spec import validate_outline
+from deck_generator.spec import LEVEL_APIS, validate_outline
 
 
 def _drop_level(outline: dict, level: int) -> dict:
@@ -56,4 +56,21 @@ def test_all_problems_reported_together(outline, brief, sources):
         if slide["kind"] == "mechanism":
             slide["content"] = [["תווית", "הסבר"]] * 3
     with pytest.raises(SpecError, match="Missing API 1.*Missing API 2.*Missing API 3.*Missing API 4"):
+        validate_outline(outline, brief, sources)
+
+
+@pytest.mark.parametrize(("level", "missing"), [
+    (1, "AIMessage or tool_calls"), (2, "conditional edges"), (3, "tool loop"), (4, "delegation"),
+])
+def test_mechanism_must_explain_its_level(outline, brief, sources, level, missing):
+    slide = next(s for s in outline["slides"] if s["kind"] == "mechanism" and s["level"] == level)
+    slide["content"] = [[LEVEL_APIS[level], "הסבר"], ["תווית", "הסבר"], ["תווית נוספת", "הסבר"]]
+    with pytest.raises(SpecError, match=f"Missing explanation on {slide['id']}.*{missing}"):
+        validate_outline(outline, brief, sources)
+
+
+def test_chat_model_row_only_in_level_1(outline, brief, sources):
+    slide = next(s for s in outline["slides"] if s["kind"] == "mechanism" and s["level"] == 2)
+    slide["content"][0][0] = "ChatOpenAI"
+    with pytest.raises(SpecError, match="ChatOpenAI belongs to level 1"):
         validate_outline(outline, brief, sources)

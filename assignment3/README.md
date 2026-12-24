@@ -34,7 +34,7 @@ pip install -r requirements.txt
 pip install --no-deps -e .
 ```
 
-Tested with Python 3.12.0, deepagents 0.6.8, langchain 1.3.4, langgraph 1.2.4, langchain-google-genai 4.2.5, python-pptx 1.0.2 and LibreOffice 26.8.3. The model was `gemini-3.5-flash-lite`. `uv.lock` pins everything else.
+Tested with Python 3.12.0 and 3.12.16, deepagents 0.6.8, langchain 1.3.4, langgraph 1.2.4, langchain-google-genai 4.2.5, python-pptx 1.0.2 and LibreOffice 26.8.3 and 26.8.4. The submitted deck was written by `gemini-3.7-flash`. `uv.lock` pins everything else.
 
 PDF export needs [LibreOffice](https://www.libreoffice.org/). It is found on `PATH` or in its default folder; otherwise set `SOFFICE` in `.env`. Reading or verifying the submitted files does not need it.
 
@@ -83,7 +83,8 @@ Every step is written to `trace.jsonl`. No model judges the result; only the fil
 ## Known limits
 
 - The free Groq tier is too small for this prompt (8,000 tokens per minute).
-- The submitted deck was written by a small free model (`gemini-3.5-flash-lite`). The content was checked, but a few wording slips remain; see [reports/review.md](reports/review.md).
-- Only the `direct` and `graph` examples are executed. `manual`, `chat` and `guide` need a model and are labelled as illustrations on their slides.
+- The free Gemini tier may allow only 20 requests a day per model; a run stops as `failed` when the quota ends. The submitted run used 7 model calls.
+- Smaller models such as `gemini-3.5-flash-lite` can finish a run, but their Hebrew was weaker. The page review and the remaining wording notes are in [reports/review.md](reports/review.md).
+- Only the `direct` and `graph` examples are executed. `manual`, `chat` and `guide` need a model and are labelled as illustrations with expected output on their slides. The two executed ones are labelled as measured output.
 - Automatic checks do not prove that the text is factually right or looks the same on every computer. Review the pages after each build.
 - The agent can only read the skill and call three tools, but this is not an operating-system sandbox.

@@ -31,11 +31,8 @@ def check_snippets_match_catalog() -> None:
 
 def run_local_examples() -> dict:
     """Run the examples that need no model and check them against the catalog."""
-    results = {"direct": catalog.direct(), "graph": [catalog.graph(code) for code in ("AI101", "DB201", "ZZ999")]}
-    expected = {"direct": "Python", "graph": [
-        {"code": "AI101", "fact": "Python", "answer": "Python"},
-        {"code": "DB201", "fact": "SQL", "answer": "SQL"},
-        {"code": "ZZ999", "fact": "Unknown course", "answer": "Check the course code"},
-    ]}
+    results = {"direct": catalog.direct(), "graph": {code: catalog.graph(code) for code in ("AI101", "DB201", "ZZ999")}}
+    expected = {"direct": "Python", "graph": {
+        "AI101": "Python", "DB201": "SQL", "ZZ999": "Check the course code"}}
     ensure(results == expected, "Local examples returned unexpected results", SpecError)
     return results

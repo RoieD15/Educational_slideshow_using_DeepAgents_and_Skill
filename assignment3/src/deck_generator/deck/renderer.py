@@ -121,7 +121,8 @@ def _add_diagram(slide: PptxSlide, spec: Slide, foreground: str) -> None:
 def _add_code(slide: PptxSlide, spec: Slide, foreground: str) -> None:
     add_text_box(slide, CODE_SHAPE_NAME, (.52, 1.87, 8.14, 4.8), spec.code, 16.5, foreground, False, False, True)
     mode_label = "בדיקה מקומית" if spec.mode == "local" else "המחשה עם מודל"
-    details = [("קלט", spec.input), ("פלט צפוי", spec.expected), (mode_label, spec.content[0][0])]
+    output_label = "פלט שנמדד" if spec.mode == "local" else "פלט צפוי"
+    details = [("קלט", spec.input), (output_label, spec.expected), (mode_label, spec.content[0][0])]
     for index, (label, detail) in enumerate(details):
         y = 1.88 + index * 1.63
         add_text_box(slide, f"Key {index}", (8.89, y, 3.81, .37), label, 16, GOLD, True)

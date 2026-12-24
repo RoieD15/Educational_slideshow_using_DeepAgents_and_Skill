@@ -27,7 +27,7 @@ def direct() -> str:
     return course_lookup.invoke(data)
 
 
-def manual(llm: BaseChatModel):
+def manual(llm: BaseChatModel) -> str:
     msg = HumanMessage("Prerequisite for AI101?")
     req = llm.bind_tools([course_lookup]).invoke([msg])
     history = [msg, req]
@@ -37,7 +37,8 @@ def manual(llm: BaseChatModel):
         value = course_lookup.invoke(call["args"])
         history.append(ToolMessage(
             content=value, tool_call_id=call["id"]))
-    return llm.invoke(history) if req.tool_calls else req
+    reply = llm.invoke(history) if req.tool_calls else req
+    return reply.text
 
 
 class State(TypedDict, total=False):
@@ -62,7 +63,7 @@ def miss(state: State) -> State:
     return {"answer": "Check the course code"}
 
 
-def graph(code: str = "AI101") -> State:
+def graph(code: str = "AI101") -> str:
     g = StateGraph(State)
     g.add_node("lookup", lookup)
     g.add_node("hit", hit)
@@ -72,10 +73,11 @@ def graph(code: str = "AI101") -> State:
                             ["hit", "miss"])
     g.add_edge("hit", END)
     g.add_edge("miss", END)
-    return g.compile().invoke({"code": code})
+    final = g.compile().invoke({"code": code})
+    return final["answer"]
 
 
-def chat(llm: BaseChatModel) -> dict:
+def chat(llm: BaseChatModel) -> str:
     agent = create_agent(
         model=llm, tools=[course_lookup],
         checkpointer=InMemorySaver(),
@@ -84,7 +86,8 @@ def chat(llm: BaseChatModel) -> dict:
     q = HumanMessage("Prerequisite for AI101?")
     agent.invoke({"messages": [q]}, cfg)
     follow = HumanMessage("Which course was it?")
-    return agent.invoke({"messages": [follow]}, cfg)
+    reply = agent.invoke({"messages": [follow]}, cfg)
+    return reply["messages"][-1].text
 
 
 def guide(llm: BaseChatModel, folder: Path) -> str:

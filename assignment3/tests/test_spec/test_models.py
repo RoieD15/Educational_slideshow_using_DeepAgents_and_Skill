@@ -25,6 +25,11 @@ def test_valid_slide_parses(outline):
     ("content", [["תווית", "מזהה مهارات"], ["ג", "ד"], ["ה", "ו"]], "Only Hebrew and Latin"),
     ("content", [["תווית", "נשמר בקובץ /guide.md"], ["ג", "ד"], ["ה", "ו"]], "without a leading"),
     ("content", [["תווית", "העיטור @tool מגדיר כלי"], ["ג", "ד"], ["ה", "ו"]], "without a leading"),
+    ("content", [["תווית", "ניהול נתיבים בצורה מבודדת ובטוחה"], ["ג", "ד"], ["ה", "ו"]], "not isolated or secure"),
+    ("content", [["תווית", "שמירה לפי תעודת זהות"], ["ג", "ד"], ["ה", "ו"]], "write thread_id"),
+    ("title", "מנגנון הSkill במערכת", "Hebrew prefix"),
+    ("title", "שימוש ב StateGraph בקורס", "Hebrew prefix"),
+    ("title", "בדיקת גבולות, גופים וכיוון", "גופנים"),
     ("sources", ["L1", "L1"], "Repeated source"),
     ("level", 2, "Incorrect level"),
     ("code", "print('x')", "Unexpected code fields"),
@@ -46,6 +51,8 @@ def test_invalid_field_rejected(outline, field, value, message):
     ("depends_on", "", "depends on"),
     ("input", "", "Input and expected"),
     ("input", "agent.invoke(AI101)", "not a line of code"),
+    ("input", "מה דרישת הקדם של AI101?", "exactly AI101"),
+    ("expected", "הפלט הוא Python", "exactly Python"),
     ("content", [["Course lookup"]], "Hebrew sentence"),
 ])
 def test_invalid_code_slide_rejected(outline, field, value, message):
@@ -64,6 +71,37 @@ def test_normalize_fills_code_from_catalog(outline):
 def test_normalize_sets_illustration_mode(outline):
     data = {k: v for k, v in _slide(outline, "manual").items() if k not in ("code", "mode", "depends_on")}
     assert normalize_slide(data)["mode"] == "illustration"
+
+
+def test_model_example_needs_a_full_question(outline):
+    with pytest.raises(ValidationError, match="full question"):
+        Slide.model_validate(dict(_slide(outline, "manual"), input="AI101"))
+
+
+def test_missing_course_is_not_an_error(outline):
+    data = dict(outline["slides"][1], content=[["תוצאה", "הקוד ZZ999 מחזיר שגיאת קורס"], ["ג", "ד"], ["ה", "ו"]])
+    with pytest.raises(ValidationError, match="request to check the course code"):
+        Slide.model_validate(data)
+
+
+def test_level_1_uses_the_call_id(outline):
+    with pytest.raises(ValidationError, match="tool_call_id"):
+        Slide.model_validate(dict(_slide(outline, "request"), title="התוצאה חוזרת עם מזהה השיחה"))
+
+
+def test_saying_there_is_no_error_is_allowed(outline):
+    data = dict(outline["slides"][1], content=[["תוצאה", "הקוד ZZ999 מקבל בקשה לבדיקה ולא שגיאה"], ["ג", "ד"], ["ה", "ו"]])
+    assert Slide.model_validate(data).id == "goals"
+
+
+def test_guide_output_names_the_file(outline):
+    with pytest.raises(ValidationError, match="guide.md"):
+        Slide.model_validate(dict(_slide(outline, "guide"), expected="Python"))
+
+
+def test_isolating_a_check_is_not_a_security_claim(outline):
+    data = dict(outline["slides"][1], content=[["תווית", "הבדיקה מבודדת את הכלי"], ["ג", "ד"], ["ה", "ו"]])
+    assert Slide.model_validate(data).id == "goals"
 
 
 def test_long_cover_title_rejected(outline):

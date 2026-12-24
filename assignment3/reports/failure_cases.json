@@ -3,87 +3,222 @@
     {
       "case": "Missing level 3 at constant count",
       "rejected": "Missing content for level 3: ['code', 'mechanism', 'result'] | Missing reviewed example: add a code slide for ['chat']",
-      "remedy": "Restore the missing mechanism, code and result slides."
+      "remedy": "Restore the missing mechanism, code and result slides.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Output path outside the run folder: ../escape.pptx",
       "rejected": "Unsafe output name",
-      "remedy": "Use a .pptx file name inside the run directory."
+      "remedy": "Use a .pptx file name inside the run directory.",
+      "after_fix": {
+        "status": "passed",
+        "output": "deck.pptx",
+        "inside_run_folder": true
+      }
     },
     {
       "case": "Output path outside the run folder: C:\\escape.pptx",
       "rejected": "Unsafe output name",
-      "remedy": "Use a .pptx file name inside the run directory."
+      "remedy": "Use a .pptx file name inside the run directory.",
+      "after_fix": {
+        "status": "passed",
+        "output": "deck.pptx",
+        "inside_run_folder": true
+      }
     },
     {
       "case": "Output path outside the run folder: /tmp/escape.pptx",
       "rejected": "Unsafe output name",
-      "remedy": "Use a .pptx file name inside the run directory."
+      "remedy": "Use a .pptx file name inside the run directory.",
+      "after_fix": {
+        "status": "passed",
+        "output": "deck.pptx",
+        "inside_run_folder": true
+      }
     },
     {
       "case": "Output path outside the run folder: dir/escape.pptx",
       "rejected": "Unsafe output name",
-      "remedy": "Use a .pptx file name inside the run directory."
+      "remedy": "Use a .pptx file name inside the run directory.",
+      "after_fix": {
+        "status": "passed",
+        "output": "deck.pptx",
+        "inside_run_folder": true
+      }
     },
     {
       "case": "Output path outside the run folder: bad.pdf",
       "rejected": "Unsafe output name",
-      "remedy": "Use a .pptx file name inside the run directory."
+      "remedy": "Use a .pptx file name inside the run directory.",
+      "after_fix": {
+        "status": "passed",
+        "output": "deck.pptx",
+        "inside_run_folder": true
+      }
     },
     {
       "case": "Input path traversal",
       "rejected": "Relative path required",
-      "remedy": "Use only a local JSON spec."
+      "remedy": "Use only a local JSON spec.",
+      "after_fix": {
+        "status": "passed",
+        "input": "outline.json"
+      }
     },
     {
       "case": "Duplicate id",
       "rejected": "Duplicate id: ['cover']",
-      "remedy": "Correct the spec before building."
+      "remedy": "Correct the spec before building.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Unknown source",
       "rejected": "Unknown source on goals: ['BAD']",
-      "remedy": "Correct the spec before building."
+      "remedy": "Correct the spec before building.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Short notes",
       "rejected": "Slide 2: Value error, Hebrew notes must contain 20–60 words, got 2",
-      "remedy": "Correct the spec before building."
+      "remedy": "Correct the spec before building.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Placeholder",
       "rejected": "Slide 2: Value error, Unfinished or sensitive content",
-      "remedy": "Correct the spec before building."
+      "remedy": "Correct the spec before building.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Layout budget exceeded in spec",
       "rejected": "Slide 2: Value error, Layout budget exceeded [22, 83]: row 1 column 1 has 23 characters, limit 22",
-      "remedy": "Correct the spec before building."
+      "remedy": "Correct the spec before building.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Python syntax",
       "rejected": "Slide 5: Value error, Invalid Python syntax",
-      "remedy": "Use only the reviewed snippet catalog."
+      "remedy": "Use only the reviewed snippet catalog.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     },
     {
       "case": "Out-of-bounds shape",
       "rejected": "5: out of bounds Python",
-      "remedy": "Reject the damaged file and rebuild from the verified spec."
+      "remedy": "Reject the damaged file and rebuild from the verified spec.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "notes": 23,
+        "minimum_pt": 12.0,
+        "titles_content_code": true,
+        "bounds": true,
+        "rtl_ltr": true
+      }
     },
     {
       "case": "Wrong code direction",
       "rejected": "5: LTR",
-      "remedy": "Reject the damaged file and rebuild from the verified spec."
+      "remedy": "Reject the damaged file and rebuild from the verified spec.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "notes": 23,
+        "minimum_pt": 12.0,
+        "titles_content_code": true,
+        "bounds": true,
+        "rtl_ltr": true
+      }
     },
     {
       "case": "Tiny font",
       "rejected": "5: font < 12",
-      "remedy": "Reject the damaged file and rebuild from the verified spec."
+      "remedy": "Reject the damaged file and rebuild from the verified spec.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "notes": 23,
+        "minimum_pt": 12.0,
+        "titles_content_code": true,
+        "bounds": true,
+        "rtl_ltr": true
+      }
     },
     {
       "case": "Lost notes",
       "rejected": "5: notes mismatch",
-      "remedy": "Reject the damaged file and rebuild from the verified spec."
+      "remedy": "Reject the damaged file and rebuild from the verified spec.",
+      "after_fix": {
+        "status": "passed",
+        "slides": 23,
+        "notes": 23,
+        "minimum_pt": 12.0,
+        "titles_content_code": true,
+        "bounds": true,
+        "rtl_ltr": true
+      }
     }
   ],
   "rejected": 17,

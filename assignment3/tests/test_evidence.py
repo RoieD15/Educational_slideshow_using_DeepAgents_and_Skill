@@ -28,5 +28,15 @@ def test_layout_violation_case(failure_report):
     assert _rejected(failure_report, "Out-of-bounds shape").startswith("5: out of bounds")
 
 
+@pytest.mark.parametrize(("case", "field", "value"), [
+    ("Missing level 3 at constant count", "levels", [1, 2, 3, 4]),
+    ("Output path outside the run folder: ../escape.pptx", "inside_run_folder", True),
+    ("Out-of-bounds shape", "bounds", True),
+])
+def test_corrected_version_passes(failure_report, case, field, value):
+    after_fix = next(c["after_fix"] for c in failure_report["injected_failures"] if c["case"] == case)
+    assert (after_fix["status"], after_fix[field]) == ("passed", value)
+
+
 def test_original_deck_still_passes(failure_report):
     assert failure_report["original_rechecked"]["slides"] == 23

@@ -17,7 +17,7 @@ def test_drift_detected():
 
 
 def test_rendered_snippets_show_result_line():
-    assert render_snippets()["graph"].endswith('result = g.compile().invoke({"code": "AI101"})')
+    assert render_snippets()["graph"].endswith('result = final["answer"]')
 
 
 def test_local_examples_direct():

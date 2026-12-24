@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
 
 from pydantic import ValidationError
@@ -7,7 +8,7 @@ from pydantic import ValidationError
 from deck_generator.const import MAX_SLIDE_COUNT, MIN_SLIDE_COUNT
 from deck_generator.core import ensure
 from deck_generator.spec.inputs import Brief, Source
-from deck_generator.spec.models import LEVEL_APIS, LEVEL_KINDS, RESULT_LABELS, SNIPPET_LEVELS, Slide
+from deck_generator.spec.models import LEVEL_APIS, LEVEL_CONCEPTS, LEVEL_KINDS, RESULT_LABELS, SNIPPET_LEVELS, Slide
 
 REQUIRED_SECTIONS = {"goals", "diagram", "comparison", "choice", "skill", "process", "checks", "summary"}
 
@@ -76,6 +77,14 @@ def _level_problems(slides: list[Slide]) -> Iterator[str]:
         mechanisms = [slide for slide in group if slide.kind == "mechanism"]
         if mechanisms and not any(api in str(slide.content) for slide in mechanisms):
             yield f"Missing API {level}: the content of {mechanisms[0].id} must name {api}"
+        if mechanisms:
+            text = " ".join(cell for slide in mechanisms for row in slide.content for cell in row)
+            missing_concepts = [name for name, pattern in LEVEL_CONCEPTS[level] if not re.search(pattern, text)]
+            if missing_concepts:
+                yield f"Missing explanation on {mechanisms[0].id}, add to its content: {missing_concepts}"
+            if level > 1 and any(row[0] == "ChatOpenAI" for slide in mechanisms for row in slide.content):
+                yield (f"ChatOpenAI belongs to level 1: on {mechanisms[0].id} use that row to explain "
+                       f"how {api} works")
         for slide in group:
             if slide.kind == "result" and [row[0] for row in slide.content] != RESULT_LABELS:
                 yield f"Result labels on {slide.id} must be {RESULT_LABELS}"

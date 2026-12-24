@@ -24,10 +24,11 @@ class SlideDraft(BaseModel):
     notes: str = Field(description="Hebrew speaker notes, 20-60 words")
     sources: list[str] = Field(description="One to six source ids from the brief that support this slide")
     snippet: str = Field(default="", description="Code slides only: direct, manual, graph, chat or guide")
-    input: str = Field(default="", description="Code slides only: the question or data given to the code, containing "
-                                                "AI101, up to 58 characters, not a line of code")
-    expected: str = Field(default="", description="Code slides only: output, up to 72 characters. "
-                                                  "Contains Python, or AI101 for the chat snippet")
+    input: str = Field(default="", description="Code slides only: exactly AI101 for direct and graph; otherwise "
+                                                "the question, containing AI101, up to 58 characters, not a line of code")
+    expected: str = Field(default="", description="Code slides only: exactly Python for direct and graph; otherwise "
+                                                  "up to 72 characters with Python (manual), AI101 (chat), "
+                                                  "or both Python and guide.md (guide)")
 
 
 def create_tools(session: GenerationSession) -> list[BaseTool]:

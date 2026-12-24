@@ -163,7 +163,7 @@
         "TOOLS"
       ],
       "snippet": "manual",
-      "code": "msg = HumanMessage(\"Prerequisite for AI101?\")\nreq = llm.bind_tools([course_lookup]).invoke([msg])\nhistory = [msg, req]\nfor call in req.tool_calls:\n    if call[\"name\"] != \"course_lookup\":\n        raise ValueError(\"Unknown tool\")\n    value = course_lookup.invoke(call[\"args\"])\n    history.append(ToolMessage(\n        content=value, tool_call_id=call[\"id\"]))\nresult = llm.invoke(history) if req.tool_calls else req",
+      "code": "msg = HumanMessage(\"Prerequisite for AI101?\")\nreq = llm.bind_tools([course_lookup]).invoke([msg])\nhistory = [msg, req]\nfor call in req.tool_calls:\n    if call[\"name\"] != \"course_lookup\":\n        raise ValueError(\"Unknown tool\")\n    value = course_lookup.invoke(call[\"args\"])\n    history.append(ToolMessage(\n        content=value, tool_call_id=call[\"id\"]))\nreply = llm.invoke(history) if req.tool_calls else req\nresult = reply.text",
       "input": "מה דרישת הקדם של קורס AI101?",
       "expected": "אם המודל בדק בקטלוג, התשובה הצפויה היא Python.",
       "mode": "illustration",
@@ -249,9 +249,9 @@
         "CLASS"
       ],
       "snippet": "graph",
-      "code": "g = StateGraph(State)\ng.add_node(\"lookup\", lookup)\ng.add_node(\"hit\", hit)\ng.add_node(\"miss\", miss)\ng.add_edge(START, \"lookup\")\ng.add_conditional_edges(\"lookup\", route,\n                        [\"hit\", \"miss\"])\ng.add_edge(\"hit\", END)\ng.add_edge(\"miss\", END)\nresult = g.compile().invoke({\"code\": \"AI101\"})",
+      "code": "g = StateGraph(State)\ng.add_node(\"lookup\", lookup)\ng.add_node(\"hit\", hit)\ng.add_node(\"miss\", miss)\ng.add_edge(START, \"lookup\")\ng.add_conditional_edges(\"lookup\", route,\n                        [\"hit\", \"miss\"])\ng.add_edge(\"hit\", END)\ng.add_edge(\"miss\", END)\nfinal = g.compile().invoke({\"code\": \"AI101\"})\nresult = final[\"answer\"]",
       "input": "AI101",
-      "expected": "השדה answer במצב הסופי מכיל Python.",
+      "expected": "Python",
       "mode": "local",
       "depends_on": "course_lookup, State, lookup, route, hit, miss"
     },
@@ -336,7 +336,7 @@
         "CLASS"
       ],
       "snippet": "chat",
-      "code": "agent = create_agent(\n    model=llm, tools=[course_lookup],\n    checkpointer=InMemorySaver(),\n    system_prompt=\"Use the catalog for facts.\")\ncfg = {\"configurable\": {\"thread_id\": \"a\"}}\nq = HumanMessage(\"Prerequisite for AI101?\")\nagent.invoke({\"messages\": [q]}, cfg)\nfollow = HumanMessage(\"Which course was it?\")\nresult = agent.invoke({\"messages\": [follow]}, cfg)",
+      "code": "agent = create_agent(\n    model=llm, tools=[course_lookup],\n    checkpointer=InMemorySaver(),\n    system_prompt=\"Use the catalog for facts.\")\ncfg = {\"configurable\": {\"thread_id\": \"a\"}}\nq = HumanMessage(\"Prerequisite for AI101?\")\nagent.invoke({\"messages\": [q]}, cfg)\nfollow = HumanMessage(\"Which course was it?\")\nreply = agent.invoke({\"messages\": [follow]}, cfg)\nresult = reply[\"messages\"][-1].text",
       "input": "מה דורש AI101? אחר כך נשאל על איזה קורס דיברנו.",
       "expected": "התשובה הצפויה לשאלת ההמשך היא AI101.",
       "mode": "illustration",

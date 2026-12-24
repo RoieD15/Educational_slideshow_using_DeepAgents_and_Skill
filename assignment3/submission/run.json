@@ -16,11 +16,11 @@
       "visual_review": "required"
     }
   },
-  "pptx_sha256": "6e1d04272a9520a78a5fbb1be47f14d327efa9994a40f223dcafa3dcdde28b07",
-  "pdf_sha256": "421ddb98decbca869eabbd5da09f6c7ba966871939a4c9aa5b37334b8dfd8e19",
-  "model_calls": 25,
+  "pptx_sha256": "4ed9bb03c37744067b607297f02eb1569b7359ae5991f4969494519468904c77",
+  "pdf_sha256": "316e23aeedae2844d0715063806e5ce2f4c8f92507dd2c03d255a63bc4b2a869",
+  "model_calls": 7,
   "evaluator_calls": 0,
   "builds": 1,
   "skill_read": true,
-  "run": "c74b30fe4616"
+  "run": "bdcef55f1ce5"
 }
